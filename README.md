@@ -1,29 +1,39 @@
 # Dashboard Ecommerce Analysis
 
-Dashboard interativo para análise de dados de e-commerce, desenvolvido em Python utilizando **Dash**, **Plotly** e **Pandas**.
+Projeto de análise e visualização de dados de produtos de e-commerce desenvolvido em Python.
 
-O projeto foi desenvolvido como parte de um projeto acadêmico para análise e visualização de dados. A aplicação apresenta diferentes visualizações para explorar características dos produtos, como preço, notas, avaliações, descontos, marcas, gêneros e materiais.
+## Sobre o projeto
 
-## 📊 Visualizações
+O projeto utiliza um conjunto de dados de produtos de e-commerce e apresenta análises exploratórias e visualizações interativas.
 
-O dashboard apresenta:
+A análise realizada no projeto investiga, entre outros pontos:
 
-- Dispersão entre preço e quantidade vendida;
-- Distribuição das notas dos produtos;
-- Mapa de correlação entre preço, desconto e número de avaliações;
-- Distribuição de produtos por marca;
-- Distribuição dos produtos por gênero;
-- Relação entre material e preço.
+- relação entre preço e quantidade vendida;
+- relação entre nota e quantidade vendida;
+- relação entre desconto e quantidade vendida;
+- quantidade de vendas agrupada por marca.
 
-## 🛠️ Tecnologias utilizadas
+O dashboard apresenta seis visualizações interativas:
 
-- **Python** — linguagem utilizada no desenvolvimento;
-- **Pandas** — leitura, tratamento e análise dos dados;
-- **Plotly** — criação das visualizações interativas;
-- **Dash** — desenvolvimento da aplicação web do dashboard;
-- **NumPy / SciPy / Statsmodels** — utilizados no ambiente de análise conforme as necessidades do projeto.
+1. Dispersão entre **Preço** e **Quantidade Vendida**, diferenciada por gênero;
+2. Histograma da **Distribuição de Notas**;
+3. Mapa de correlação entre **Preço, Desconto e Número de Avaliações**;
+4. Distribuição de produtos por **Marca**;
+5. Distribuição de produtos por **Gênero**;
+6. Relação entre **Material** e **Preço**.
 
-## 📁 Estrutura do projeto
+As análises e os gráficos estão implementados nos arquivos `script/analise-dados.py` e `script/dashboard.py`.
+
+## Tecnologias utilizadas
+
+As bibliotecas utilizadas diretamente pelos scripts do projeto são:
+
+- [Python](https://www.python.org/)
+- [Pandas](https://pandas.pydata.org/)
+- [Plotly](https://plotly.com/python/)
+- [Dash](https://dash.plotly.com/)
+
+## Estrutura do projeto
 
 ```text
 Dashboard_ecommerce/
@@ -37,39 +47,27 @@ Dashboard_ecommerce/
 └── README.md
 ```
 
-O arquivo `dashboard.py` carrega os dados a partir de:
+O dashboard lê o arquivo de dados localizado em:
 
 ```text
 data/row/ecommerce_estatistica.csv
 ```
 
-## 🚀 Como executar localmente
+## Requisitos
 
-### 1. Pré-requisitos
+- Python 3 instalado;
+- Git instalado para clonar o repositório.
 
-É necessário ter o **Python 3** instalado no computador.
+## Instalação
 
-Você pode verificar a instalação executando:
-
-```bash
-python --version
-```
-
-### 2. Clonar o repositório
+### 1. Clone o repositório
 
 ```bash
 git clone https://github.com/kleitonfr/dashboard_ecommerce_analysis.git
-```
-
-Entre na pasta do projeto:
-
-```bash
 cd dashboard_ecommerce_analysis
 ```
 
-### 3. Criar um ambiente virtual
-
-Recomenda-se utilizar um ambiente virtual para manter as dependências do projeto isoladas.
+### 2. Crie um ambiente virtual
 
 No Windows:
 
@@ -77,66 +75,65 @@ No Windows:
 python -m venv .venv
 ```
 
-Ative o ambiente virtual no Git Bash:
+### 3. Ative o ambiente virtual
+
+No Git Bash:
 
 ```bash
 source .venv/Scripts/activate
 ```
 
-Ou no Prompt de Comando (CMD):
+No CMD:
 
 ```cmd
 .venv\Scripts\activate
 ```
 
-### 4. Instalar as dependências
+### 4. Instale as dependências
 
-Com o ambiente virtual ativado, instale as bibliotecas necessárias:
+Com o ambiente virtual ativado, instale as bibliotecas utilizadas pelo projeto:
 
 ```bash
-pip install dash plotly pandas numpy scipy statsmodels
+pip install pandas plotly dash
 ```
 
-> Caso o projeto possua um arquivo `requirements.txt`, também é possível instalar as dependências utilizando `pip install -r requirements.txt`.
+## Execução do dashboard
 
-### 5. Executar o dashboard
-
-Na raiz do projeto, execute:
+Na raiz do projeto, com o ambiente virtual ativado, execute:
 
 ```bash
 python script/dashboard.py
 ```
 
-Após iniciar a aplicação, o Dash ficará disponível localmente em:
+A aplicação Dash será iniciada localmente na porta `8050`.
+
+Acesse no navegador:
 
 ```text
 http://127.0.0.1:8050/
 ```
 
-Abra esse endereço no navegador para visualizar o dashboard.
+Para interromper a aplicação, pressione `Ctrl + C` no terminal.
 
-## 🔎 Análise dos dados
+## Análise exploratória
 
-O arquivo `script/analise-dados.py` contém etapas de exploração e preparação dos dados. Entre os tratamentos realizados estão estatísticas descritivas e transformações de variáveis utilizadas nas visualizações do dashboard.
+O arquivo `script/analise-dados.py` realiza análises de correlação de Pearson entre algumas variáveis e a quantidade vendida, além de agrupar a quantidade vendida por marca.
 
-O conjunto de dados utilizado possui informações como:
+Para executar o script de análise:
 
-- título do produto;
-- nota;
-- número de avaliações;
-- desconto;
-- marca;
-- material;
-- gênero;
-- temporada;
-- quantidade vendida;
-- preço.
+```bash
+python script/analise-dados.py
+```
 
-## 📌 Observações
+## Dados
 
-A pasta `.venv` não faz parte do repositório e deve permanecer fora do controle de versão. O ambiente virtual deve ser criado localmente e as dependências instaladas conforme as instruções acima.
+O conjunto de dados contém informações como título do produto, nota, número de avaliações, desconto, marca, material, gênero, temporada, avaliações textuais, quantidade vendida e preço. O arquivo também contém variáveis numéricas derivadas utilizadas nas análises e visualizações.
 
-## 👨‍💻 Autor
+## Observação
+
+O ambiente virtual `.venv` não deve ser versionado. O projeto possui `.venv` no `.gitignore`; o ambiente deve ser criado localmente e as dependências instaladas conforme as instruções deste README.
+
+## Autor
 
 **Kleiton Ferreira**
 
